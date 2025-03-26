@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/11 11:50:21 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/13 20:14:22 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/26 19:44:37 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,9 +72,6 @@ char		*read_file(int fd, char *result);
 char		*ft_joinfree(char *stash, char *join);
 char		*extract_line(char *stash);
 char		*remove_extracted_line(char *stash);
-size_t		ft_strlen(const char *s);
-char		*ft_strchr(const char *s, int c);
-char		*ft_strjoin(const char *s1, const char *s2);
 long int	ft_atol(const char *str);
 
 #endif

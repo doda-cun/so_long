@@ -6,7 +6,7 @@
 #    By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/25 17:22:57 by doda-cun          #+#    #+#              #
-#    Updated: 2025/03/25 20:10:44 by doda-cun         ###   ########.fr        #
+#    Updated: 2025/03/26 19:22:20 by doda-cun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,11 +26,13 @@ MLX_FLAGS = -L$(MLX_DIR) -lmlx_Linux -L/usr/lib/X11 -lXext -lX11 -lXrandr -lXine
 RM = rm -rf
 
 SRCS = $(SRCS_DIR)main.c \
-		$(SRCS_DIR)map.c \
+		$(SRCS_DIR)map_parser.c \
 		$(SRCS_DIR)player.c \
 		$(SRCS_DIR)utils.c \
 		$(SRCS_DIR)render.c \
-		
+		$(SRCS_DIR)cleanup.c \
+		$(SRCS_DIR)game_logic.c \
+
 OBJS = $(SRCS:.c=.o)
 
 .c.o:
@@ -38,7 +40,7 @@ OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT_A) $(MLX_DIR)/libmlx.a 
+$(NAME): $(OBJS) $(LIBFT_A) $(MLX_DIR)/libmlx.a
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(LIBFT_A) $(MLX_FLAGS)
 
 $(LIBFT_A):
