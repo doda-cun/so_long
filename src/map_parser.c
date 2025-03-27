@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/26 20:45:00 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/27 20:34:58 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,5 @@ int	map_validation(char **map)
 	}
 	if (((check_columns(og_map) == 1) || (border_check(og_map) == 1)))
 		return (1);
-	printf("did we reach here?\n");
 	return (0);
 }

@@ -6,7 +6,7 @@
 #    By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/25 17:22:57 by doda-cun          #+#    #+#              #
-#    Updated: 2025/03/26 19:22:20 by doda-cun         ###   ########.fr        #
+#    Updated: 2025/03/27 20:20:05 by doda-cun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,6 +32,7 @@ SRCS = $(SRCS_DIR)main.c \
 		$(SRCS_DIR)render.c \
 		$(SRCS_DIR)cleanup.c \
 		$(SRCS_DIR)game_logic.c \
+		$(SRCS_DIR)textures.c \
 
 OBJS = $(SRCS:.c=.o)
 

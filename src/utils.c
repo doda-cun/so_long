@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:32:47 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/26 20:51:59 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/27 20:02:25 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	check_columns(char **map)
 		}
 		i++;
 	}
-	return (0);
+	return (length);
 
 }
 

@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/27 10:26:43 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/27 20:15:35 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,8 @@ int		count_rows(char **str);
 int		check_columns(char **map);
 int		border_check(char **map);
 void	free_map(char **map);
+void	render_map(t_game *game);
+void	load_textures(t_game *game);
+void	free_textures(t_game *game);
 
 #endif
