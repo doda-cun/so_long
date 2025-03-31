@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 17:22:31 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/27 20:19:07 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/31 21:07:10 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,13 @@ int	main(int argc, char **argv)
 {
 	t_game	game;
 	char	*filename;
-	char		**map;
 
 	if (argc != 2)
 	{
 		ft_printf("Error: too many arguments");
 		return (1);
 	}
+	ft_memset(&game, 0, sizeof(t_game));
 	game.mlx = mlx_init();
 	if(game.mlx == NULL)
 	{
@@ -46,24 +46,22 @@ int	main(int argc, char **argv)
 		return 1;
 	}
 	filename = argv[1];
-	map = read_map(filename);
-	if (map_validation(map) != 0)
+	game.map.map = read_map(filename, &game);
+	if (map_validation(game.map.map) != 0)
 	{
 		ft_printf("Map is invalid\n");
-		free_map(map);
+		free_map(game.map.map);
 		return(1);
 	}
-	game.map.cols = check_columns(map);
-	game.map.rows = count_rows(map);
-	game.map.map = map;
+	game.map.cols = check_columns(game.map.map);
+	game.map.rows = count_rows(game.map.map);
 	load_textures(&game);
-	game.win = mlx_new_window(game.mlx, 800, 600, "So_long");
+	game.win = mlx_new_window(game.mlx, game.map.cols * 64, game.map.rows * 64, "So_long");
 	render_map(&game);
+	mlx_hook(game.win, 2, 1L << 0, ft_keypress, &game);
+	mlx_hook(game.win, 17, 0, ft_keypress, &game);
 	mlx_loop(game.mlx);
-	free_map(map);
+	free_map(game.map.map);
 	return(0);
 
-
-
-	return(0);
 }

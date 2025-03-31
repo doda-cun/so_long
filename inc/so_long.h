@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/27 20:15:35 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/31 20:44:44 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,12 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <math.h>
+
+#define KEY_W 119
+#define KEY_A 97
+#define KEY_S 115
+#define KEY_D 100
+#define KEY_ESC 65307
 
 typedef struct s_map
 {
@@ -36,18 +42,18 @@ typedef struct s_player
 
 typedef struct s_game
 {
-    void    *mlx;
-    void    *win;
-    t_map   map;
-    t_player    player;
-    void   *img_wall;
-    void   *img_player;
-    void   *img_exit;
-    void   *img_collectible;
-    void   *img_floor;
+	void		*mlx;
+    void		*win;
+    t_map		map;
+    t_player	player;
+    void		*img_wall;
+    void		*img_player;
+    void		*img_exit;
+    void		*img_collectible;
+    void		*img_floor;
 }   t_game;
 
-char	**read_map(char *filename);
+char	**read_map(char *filename, t_game *game);
 int		map_validation(char **map);
 int		count_rows(char **str);
 int		check_columns(char **map);
@@ -56,5 +62,8 @@ void	free_map(char **map);
 void	render_map(t_game *game);
 void	load_textures(t_game *game);
 void	free_textures(t_game *game);
+void	move_player(t_game *game, int new_x, int new_y);
+int		ft_keypress(int key, t_game *game);
+int		win_close(t_game *game);
 
 #endif

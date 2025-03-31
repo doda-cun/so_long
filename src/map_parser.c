@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/27 20:34:58 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/03/31 21:23:02 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,20 @@
 // 5. return the map
 
 
-char	**read_map(char *filename)
+char	**read_map(char *filename, t_game *game)
 {
 	int		fd;
 	char	*line;
 	char	*map_lines;
+	char 	*temp;
 	char	**map;
+	int		y;
+	int		x;
 
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 	{
-		ft_printf("Error: File couldn't open\n");
+		perror("Error: File couldn't open\n");
 		return (NULL);
 	}
 	map_lines = get_next_line(fd);
@@ -37,12 +40,33 @@ char	**read_map(char *filename)
 	while ((line = get_next_line(fd)))
 	{
 
-		map_lines = ft_strjoin(map_lines, line);
+		temp = ft_strjoin(map_lines, line);
+		free(map_lines);
+		map_lines = temp;
 		free(line);
+		if(!map_lines)
+			return (NULL);
 	}
 	close(fd);
 	map = ft_split(map_lines, '\n');
 	free (map_lines);
+	y = 0;
+	while(map[y])
+	{
+		x = 0;
+		while (map[y][x])
+		{
+			if (map[y][x] == 'P')
+			{
+				game->player.x = x;
+				game->player.y = y;
+				//game->map.map[y][x] = '0';
+			}
+			x++;
+		}
+		y++;
+	}
+
 	return (map);
 }
 
@@ -50,35 +74,42 @@ int	map_validation(char **map)
 {
 	int		player;
 	int		exit;
-	char	*row;
-	char	**og_map;
+	int		y;
+	int		x;
 
-	og_map = map;
+	y = 0;
 	player = 0;
 	exit = 0;
-	while (*map)
+	if (!map)
 	{
-		printf("entering loop\n");
-		row = *map;
-		printf("here in loop\n");
-		while (row && *row)
-		{
-			if (*row == 'P')
-				player++;
-			else if (*row == 'E')
-				exit++;
-			row++;
-		}
-		map++;
+		ft_printf("Error: Map is empty\n");
+		return (1);
 	}
-	ft_printf("exiting loop\n");
-	printf("here\n");
-	if (player > 1 || exit > 1)
+	while (map[y])
+	{
+		x = 0;
+		while (map[y][x])
+		{
+			if (map[y][x] == 'P')
+				player++;
+			else if (map[y][x] == 'E')
+				exit++;
+			if (map[y][x] != '1' && map[y][x] != '0' && map[y][x] != 'P' &&
+				map[y][x] != 'E' && map[y][x] != 'C')
+			{
+				ft_printf("Error: Invalid character in map\n");
+				return (1);
+			}
+			x++;
+		}
+		y++;
+	}
+	if (player != 1 || exit != 1)
 	{
 		ft_printf("Error: Duplicates in map found\n");
 		return (1);
 	}
-	if (((check_columns(og_map) == 1) || (border_check(og_map) == 1)))
+	if (((check_columns(map) == 1) || (border_check(map) == 1)))
 		return (1);
 	return (0);
 }
