@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/31 21:23:02 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/01 20:49:54 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,18 @@ char	**read_map(char *filename, t_game *game)
 		perror("Error: File couldn't open\n");
 		return (NULL);
 	}
+	//map_lines = ft_strdup("");
 	map_lines = get_next_line(fd);
-	//line = get_next_line(fd);
 	while ((line = get_next_line(fd)))
 	{
-
 		temp = ft_strjoin(map_lines, line);
+		if(!temp)
+		{
+			free (map_lines);
+			free(line);
+			close(fd);
+			return(NULL);
+		}
 		free(map_lines);
 		map_lines = temp;
 		free(line);
@@ -50,6 +56,11 @@ char	**read_map(char *filename, t_game *game)
 	close(fd);
 	map = ft_split(map_lines, '\n');
 	free (map_lines);
+	if(!map)
+	{
+		ft_printf("Error in split\n");
+		return (NULL);
+	}
 	y = 0;
 	while(map[y])
 	{
@@ -60,13 +71,13 @@ char	**read_map(char *filename, t_game *game)
 			{
 				game->player.x = x;
 				game->player.y = y;
-				//game->map.map[y][x] = '0';
 			}
 			x++;
 		}
 		y++;
 	}
-
+	game->map.map = map;
+	collectible_exit_check(game);
 	return (map);
 }
 
@@ -74,12 +85,14 @@ int	map_validation(char **map)
 {
 	int		player;
 	int		exit;
+	int		collectible;
 	int		y;
 	int		x;
 
 	y = 0;
 	player = 0;
 	exit = 0;
+	collectible = 0;
 	if (!map)
 	{
 		ft_printf("Error: Map is empty\n");
@@ -94,6 +107,8 @@ int	map_validation(char **map)
 				player++;
 			else if (map[y][x] == 'E')
 				exit++;
+			else if (map[y][x] == 'C')
+				collectible++;
 			if (map[y][x] != '1' && map[y][x] != '0' && map[y][x] != 'P' &&
 				map[y][x] != 'E' && map[y][x] != 'C')
 			{
@@ -104,12 +119,43 @@ int	map_validation(char **map)
 		}
 		y++;
 	}
-	if (player != 1 || exit != 1)
+	if (player != 1 || exit != 1 || collectible < 1)
 	{
-		ft_printf("Error: Duplicates in map found\n");
+		ft_printf("Error: Invalid number of players, exit or collectibles\n");
 		return (1);
 	}
 	if (((check_columns(map) == 1) || (border_check(map) == 1)))
 		return (1);
 	return (0);
+}
+
+void	collectible_exit_check(t_game *game)
+{
+	int	y;
+	int	x;
+
+	y = 0;
+	if(!game->map.map)
+	{
+		ft_printf("ERROR MAP NULL");
+		exit(1);
+	}
+	game->map.collectible_count = 0;
+	game->map.collected = 0;
+	while(game->map.map[y])
+	{
+		x = 0;
+		while(game->map.map[y][x])
+		{
+			if(game->map.map[y][x] =='C')
+				game->map.collectible_count++;
+			else if(game->map.map[y][x] == 'E')
+			{
+				game->map.exit_x = x;
+				game->map.exit_y = y;
+			}
+			x++;
+		}
+		y++;
+	}
 }

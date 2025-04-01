@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 17:22:31 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/31 21:07:10 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/01 20:40:37 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,9 @@ int	main(int argc, char **argv)
 		ft_printf("Error: too many arguments");
 		return (1);
 	}
+
 	ft_memset(&game, 0, sizeof(t_game));
+	// ft_memset(&game.player, 0, sizeof(t_player));
 	game.mlx = mlx_init();
 	if(game.mlx == NULL)
 	{
@@ -56,10 +58,12 @@ int	main(int argc, char **argv)
 	game.map.cols = check_columns(game.map.map);
 	game.map.rows = count_rows(game.map.map);
 	load_textures(&game);
+	printf("x is %d and y is %d\n", game.player.x, game.player.y);
 	game.win = mlx_new_window(game.mlx, game.map.cols * 64, game.map.rows * 64, "So_long");
 	render_map(&game);
-	mlx_hook(game.win, 2, 1L << 0, ft_keypress, &game);
-	mlx_hook(game.win, 17, 0, ft_keypress, &game);
+	// mlx_hook(game.win, 2, 1L << 0, ft_keypress, &game);
+	mlx_key_hook(game.win, ft_keypress, &game);
+	// mlx_hook(game.win, 17, 0, ft_keypress, &game);
 	mlx_loop(game.mlx);
 	free_map(game.map.map);
 	return(0);

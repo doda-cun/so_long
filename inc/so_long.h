@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/31 20:44:44 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/01 20:35:37 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,10 @@ typedef struct s_map
     char    **map;
     int     rows;
     int     cols;
+	int		collected;
+	int		collectible_count;
+	int		exit_x;
+	int		exit_y;
 }   t_map;
 
 typedef struct s_player
@@ -65,5 +69,6 @@ void	free_textures(t_game *game);
 void	move_player(t_game *game, int new_x, int new_y);
 int		ft_keypress(int key, t_game *game);
 int		win_close(t_game *game);
+void	collectible_exit_check(t_game *game);
 
 #endif
