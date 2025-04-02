@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/01 20:35:37 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:13:36 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,5 +70,6 @@ void	move_player(t_game *game, int new_x, int new_y);
 int		ft_keypress(int key, t_game *game);
 int		win_close(t_game *game);
 void	collectible_exit_check(t_game *game);
+int		clean_exit(t_game *game);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/01 20:49:54 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:25:39 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ char	**read_map(char *filename, t_game *game)
 	int		fd;
 	char	*line;
 	char	*map_lines;
-	char 	*temp;
+	char	*temp;
 	char	**map;
 	int		y;
 	int		x;
@@ -40,17 +40,17 @@ char	**read_map(char *filename, t_game *game)
 	while ((line = get_next_line(fd)))
 	{
 		temp = ft_strjoin(map_lines, line);
-		if(!temp)
+		if (!temp)
 		{
 			free (map_lines);
 			free(line);
 			close(fd);
-			return(NULL);
+			return (NULL);
 		}
 		free(map_lines);
 		map_lines = temp;
 		free(line);
-		if(!map_lines)
+		if (!map_lines)
 			return (NULL);
 	}
 	close(fd);
@@ -62,7 +62,7 @@ char	**read_map(char *filename, t_game *game)
 		return (NULL);
 	}
 	y = 0;
-	while(map[y])
+	while (map[y])
 	{
 		x = 0;
 		while (map[y][x])
@@ -135,21 +135,21 @@ void	collectible_exit_check(t_game *game)
 	int	x;
 
 	y = 0;
-	if(!game->map.map)
+	if (!game->map.map)
 	{
 		ft_printf("ERROR MAP NULL");
 		exit(1);
 	}
 	game->map.collectible_count = 0;
 	game->map.collected = 0;
-	while(game->map.map[y])
+	while (game->map.map[y])
 	{
 		x = 0;
-		while(game->map.map[y][x])
+		while (game->map.map[y][x])
 		{
-			if(game->map.map[y][x] =='C')
+			if (game->map.map[y][x] =='C')
 				game->map.collectible_count++;
-			else if(game->map.map[y][x] == 'E')
+			else if (game->map.map[y][x] == 'E')
 			{
 				game->map.exit_x = x;
 				game->map.exit_y = y;

@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 17:22:31 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/01 20:40:37 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:13:01 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	main(int argc, char **argv)
 	if (map_validation(game.map.map) != 0)
 	{
 		ft_printf("Map is invalid\n");
-		free_map(game.map.map);
+		clean_exit(&game);
 		return(1);
 	}
 	game.map.cols = check_columns(game.map.map);
@@ -63,9 +63,11 @@ int	main(int argc, char **argv)
 	render_map(&game);
 	// mlx_hook(game.win, 2, 1L << 0, ft_keypress, &game);
 	mlx_key_hook(game.win, ft_keypress, &game);
-	// mlx_hook(game.win, 17, 0, ft_keypress, &game);
+	mlx_hook(game.win, 17, 0, clean_exit, &game);
+	printf("Clean exit called!\n");
 	mlx_loop(game.mlx);
-	free_map(game.map.map);
+	//clean_exit(&game);
+	//free_map(game.map.map);
 	return(0);
 
 }
