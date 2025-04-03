@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 10:28:43 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/03/27 19:38:11 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/03 19:25:09 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,5 @@ void	render_map(t_game *game)
 		}
 		y++;
 	}
+	game->textures_loaded = 1;
 }

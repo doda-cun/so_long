@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 18:20:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/02 19:24:41 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/03 18:04:23 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 
 void	move_player(t_game *game, int new_x, int new_y)
 {
-	printf("Old pos: (%d, %d) → New pos: (%d, %d)\n",
-		game->player.x, game->player.y, new_x, new_y);
-	printf("Collectibles: %d/%d\n",
+	ft_printf("Collectibles: %d/%d\n",
 		game->map.collected, game->map.collectible_count);
 	if (new_x < 0 || new_x >= game->map.cols
 		|| new_y < 0 || new_y >= game->map.rows)
@@ -46,14 +44,13 @@ void	move_player(t_game *game, int new_x, int new_y)
 		game->map.map[new_y][new_x] = '0';
 		ft_printf("You collected an item!\n");
 	}
-	printf("Moving player from (%d, %d) to (%d, %d)\n", game->player.x, game->player.y, new_x, new_y);
 	game->map.map[game->player.y][game->player.x] = '0';
 	game->map.map[new_y][new_x] = 'P';
 	game->player.x = new_x;
 	game->player.y = new_y;
-	printf("Player moved to (%d, %d)\n", game->player.x, game->player.y);
+	game->move_count++;
+	ft_printf("Moves: %d\n", game->move_count);
 	mlx_clear_window(game->mlx, game->win);
-	printf("map rendering...\n");
 	render_map(game);
 }
 
@@ -73,3 +70,23 @@ int	ft_keypress(int key, t_game *game)
 		clean_exit(game);
 	return (0);
 }
+
+// void	ft_exit_control(t_game *game)
+// {
+// 	printf("entering exit check\n");
+// 	if (game->map.map[game->player.y][game->player.x] == 'E')
+// 	{
+// 		printf("here in loop");
+// 		if (game->map.collected == game->map.collectible_count)
+// 		{
+// 			ft_printf("You have all collectibles!\n");
+// 			exit(0);
+// 		}
+// 		else
+// 		{
+// 			ft_printf("You need %d more itmes to exit!\n",
+// 				game->map.collectible_count - game->map.collected);
+// 			return ;
+// 		}
+// 	}
+// }

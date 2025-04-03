@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:19:41 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/02 19:23:09 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/03 19:32:12 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,15 @@ int	win_close(t_game *game)
 
 int	clean_exit(t_game *game)
 {
-	if (game->mlx)
-		free_textures(game);
-	if (game->win)
+	if (!game)
+		return (0);
+	if (game->mlx && game->win)
 	{
 		mlx_destroy_window(game->mlx, game->win);
 		game->win = NULL;
 	}
-
+	if (game->mlx && game->textures_loaded)
+		free_textures(game);
 	if (game-> mlx)
 	{
 		mlx_destroy_display(game->mlx);

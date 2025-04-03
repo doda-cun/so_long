@@ -6,7 +6,7 @@
 #    By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/25 17:22:57 by doda-cun          #+#    #+#              #
-#    Updated: 2025/03/27 20:20:05 by doda-cun         ###   ########.fr        #
+#    Updated: 2025/04/03 20:54:16 by doda-cun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,15 @@ SRCS_DIR = src/
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -g -I$(INC) -I$(LIBFT_DIR) -I$(MLX_DIR)
-MLX_FLAGS = -L$(MLX_DIR) -lmlx_Linux -L/usr/lib/X11 -lXext -lX11 -lXrandr -lXinerama -lXcursor
+MLX_FLAGS_LINUX = -L$(MLX_DIR) -lmlx_Linux -L/usr/lib/X11 -lXext -lX11 -lXrandr -lXinerama -lXcursor
+MLX_FLAGS_MAC = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+
+ifeq ($(shell uname), Darwin)
+    MLX_FLAGS = $(MLX_FLAGS_MAC)
+else
+    MLX_FLAGS = $(MLX_FLAGS_LINUX)
+endif
+
 RM = rm -rf
 
 SRCS = $(SRCS_DIR)main.c \

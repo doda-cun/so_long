@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/02 19:25:39 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/03 19:45:03 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ char	**read_map(char *filename, t_game *game)
 		perror("Error: File couldn't open\n");
 		return (NULL);
 	}
-	//map_lines = ft_strdup("");
 	map_lines = get_next_line(fd);
 	while ((line = get_next_line(fd)))
 	{

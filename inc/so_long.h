@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/02 19:13:36 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/03 19:24:27 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,8 @@ typedef struct s_game
     void		*img_exit;
     void		*img_collectible;
     void		*img_floor;
+	int			move_count;
+	int			textures_loaded;
 }   t_game;
 
 char	**read_map(char *filename, t_game *game);
@@ -71,5 +73,6 @@ int		ft_keypress(int key, t_game *game);
 int		win_close(t_game *game);
 void	collectible_exit_check(t_game *game);
 int		clean_exit(t_game *game);
+void	ft_exit_control(t_game *game);
 
 #endif
