@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/03 19:24:27 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/03 21:06:27 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 # define SO_LONG_H
 
 # include "../libft/libft.h"
-# include "../mlx/mlx.h"
+# include "../mlx_linux/mlx.h"
+# include "../mlx_os/mlx.h"
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
