@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/03 19:45:03 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/28 21:26:58 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ char	**read_map(char *filename, t_game *game)
 	return (map);
 }
 
-int	map_validation(char **map)
+int	map_validation(char **map, t_game *game)
 {
 	int		player;
 	int		exit;
@@ -92,6 +92,7 @@ int	map_validation(char **map)
 	player = 0;
 	exit = 0;
 	collectible = 0;
+	set_map_dimensions(game);
 	if (!map)
 	{
 		ft_printf("Error: Map is empty\n");
@@ -123,8 +124,13 @@ int	map_validation(char **map)
 		ft_printf("Error: Invalid number of players, exit or collectibles\n");
 		return (1);
 	}
+	game->map.collectible_count = collectible;
 	if (((check_columns(map) == 1) || (border_check(map) == 1)))
 		return (1);
+ft_printf("Map dimensions: %d rows x %d cols\n", game->map.rows, game->map.cols);
+ft_printf("Total collectibles: %d\n", game->map.collectible_count);
+	if (!map_reachable(game))
+		return (ft_printf("Error: some elements unreachable\n"), 1);
 	return (0);
 }
 
@@ -133,12 +139,11 @@ void	collectible_exit_check(t_game *game)
 	int	y;
 	int	x;
 
+	game->map.collectible_count = 0;
+	game->exit_found = 0;
 	y = 0;
 	if (!game->map.map)
-	{
-		ft_printf("ERROR MAP NULL");
-		exit(1);
-	}
+		error_exit("ERROR MAP NULL\n");
 	game->map.collectible_count = 0;
 	game->map.collected = 0;
 	while (game->map.map[y])
@@ -152,6 +157,28 @@ void	collectible_exit_check(t_game *game)
 			{
 				game->map.exit_x = x;
 				game->map.exit_y = y;
+			}
+			x++;
+		}
+		y++;
+	}
+}
+
+void	find_player_pos(char **map, t_game *game)
+{
+	int y;
+	int x ;
+
+	y = 0;
+	while (map[y])
+	{
+		x = 0;
+		while (map[y][x])
+		{
+			if (map[y][x] == 'P')
+			{
+				game->player.x = x;
+				game->player.y = y;
 			}
 			x++;
 		}

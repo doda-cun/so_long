@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 19:23:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/03 21:06:27 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/28 20:49:21 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,12 @@ typedef struct s_game
     void		*img_floor;
 	int			move_count;
 	int			textures_loaded;
+	int			collected_in_flood;
+	int			exit_found;
 }   t_game;
 
 char	**read_map(char *filename, t_game *game);
-int		map_validation(char **map);
+int		map_validation(char **map, t_game *game);
 int		count_rows(char **str);
 int		check_columns(char **map);
 int		border_check(char **map);
@@ -74,6 +76,12 @@ int		ft_keypress(int key, t_game *game);
 int		win_close(t_game *game);
 void	collectible_exit_check(t_game *game);
 int		clean_exit(t_game *game);
-void	ft_exit_control(t_game *game);
+void	error_exit(char *message);
+char	**copy_map(char **original, int rows);
+void	flood_fill(char **map, int x, int y, t_game *game);
+int		map_reachable(t_game *game);
+void print_map(char **map);
+void	find_player_pos(char **map, t_game *game);
+void	set_map_dimensions(t_game *game);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:19:41 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/03 19:32:12 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/28 21:16:09 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,3 +62,10 @@ int	clean_exit(t_game *game)
 	exit(0);
 	return (0);
 }
+
+void	error_exit(char *message)
+{
+	ft_printf("%s", message);
+	exit(EXIT_FAILURE);
+}
+

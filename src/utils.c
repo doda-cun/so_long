@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:32:47 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/02 19:27:57 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/04/28 20:49:49 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,12 @@ int	border_check(char **map)
 	}
 
 	return (0);
+}
+
+void	set_map_dimensions(t_game *game)
+{
+	game->map.rows = count_rows(game->map.map);
+	game->map.cols = ft_strlen(game->map.map[0]);
+	ft_printf("Set map dimensions to: %d rows x %d cols\n",
+		game->map.rows, game->map.cols);
 }
