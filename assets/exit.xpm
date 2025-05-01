@@ -2,7 +2,7 @@
 static char *xpm___hest_ajar_resized[] = {
 /* columns rows colors chars-per-pixel */
 "64 49 237 2 ",
-"   c None",
+"   c #79BD66",
 ".  c #020100",
 "X  c #080703",
 "o  c #1C1302",

@@ -6,7 +6,7 @@
 #    By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/25 17:22:57 by doda-cun          #+#    #+#              #
-#    Updated: 2025/04/28 18:17:51 by doda-cun         ###   ########.fr        #
+#    Updated: 2025/05/01 20:15:38 by doda-cun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ INC = inc/
 SRCS_DIR = src/
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g -I$(INC) -I$(LIBFT_DIR) -I$(MLX_DIR_LINUX) -I$(MLX_DIR_OS)
+CFLAGS = -Wall -Wextra -Werror -g -I$(INC) -I$(LIBFT_DIR) -I$(MLX_DIR_LINUX) -I$(MLX_DIR_OS) -fsanitize=address
 MLX_FLAGS_LINUX = -L$(MLX_DIR_LINUX) -lmlx_Linux -L/usr/lib/X11 -lXext -lX11 -lXrandr -lXinerama -lXcursor
 MLX_FLAGS_MAC = -L$(MLX_DIR_OS) -lmlx -framework OpenGL -framework AppKit
 
@@ -38,7 +38,6 @@ RM = rm -rf
 
 SRCS = $(SRCS_DIR)main.c \
 		$(SRCS_DIR)map_parser.c \
-		$(SRCS_DIR)player.c \
 		$(SRCS_DIR)utils.c \
 		$(SRCS_DIR)render.c \
 		$(SRCS_DIR)cleanup.c \
@@ -68,7 +67,6 @@ clean:
 	$(RM) $(OBJS)
 
 fclean: clean
-	make -C $(MLX_DIR)	fclean
 	make -C $(LIBFT_DIR) fclean
 	$(RM) $(NAME)
 

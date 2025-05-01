@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 18:20:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/03 18:04:23 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/01 19:19:01 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	move_player(t_game *game, int new_x, int new_y)
 		}
 		else
 		{
-			ft_printf("You need %d more itmes to exit!\n",
+			ft_printf("You need %d more items to exit!\n",
 				game->map.collectible_count - game->map.collected);
 			return ;
 		}
@@ -57,7 +57,7 @@ void	move_player(t_game *game, int new_x, int new_y)
 
 int	ft_keypress(int key, t_game *game)
 {
-	printf("Key pressed: %d\n", key);
+	ft_printf("Key pressed: %d\n", key);
 	if (key == KEY_W)
 		move_player(game, game->player.x, game->player.y - 1);
 	else if (key == KEY_S)

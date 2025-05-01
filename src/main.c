@@ -6,27 +6,11 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 17:22:31 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/28 18:44:48 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:22:11 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
-
-// int main(void)
-// {
-//     void *mlx;
-//     void *mlx_win;
-
-//     mlx = mlx_init();
-//     if (!mlx)
-//         return (1);
-
-//     mlx_win = mlx_new_window(mlx, 800, 600, "so_long");
-//     if (!mlx_win)
-//         return (1);
-//     mlx_loop(mlx);
-//     return (0);
-// }
 
 int	main(int argc, char **argv)
 {
@@ -34,19 +18,11 @@ int	main(int argc, char **argv)
 	char	*filename;
 
 	if (argc != 2)
-	{
-		ft_printf("Error: too many arguments");
-		return (1);
-	}
-
+		error_exit("Error: too many arguments.\n");
 	ft_memset(&game, 0, sizeof(t_game));
-	// ft_memset(&game.player, 0, sizeof(t_player));
 	game.mlx = mlx_init();
 	if (game.mlx == NULL)
-	{
-		ft_printf("Error: failed to initialized minilibx\n");
-		return (1);
-	}
+		error_exit("Error: failed to initialized minilibx.\n");
 	filename = argv[1];
 	game.map.map = read_map(filename, &game);
 	if (map_validation(game.map.map, &game) != 0)

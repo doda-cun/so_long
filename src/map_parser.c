@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 16:33:13 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/28 21:26:58 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:25:21 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ char	**read_map(char *filename, t_game *game)
 	close(fd);
 	map = ft_split(map_lines, '\n');
 	free (map_lines);
-	if(!map)
+	if (!map)
 	{
 		ft_printf("Error in split\n");
 		return (NULL);
@@ -151,7 +151,7 @@ void	collectible_exit_check(t_game *game)
 		x = 0;
 		while (game->map.map[y][x])
 		{
-			if (game->map.map[y][x] =='C')
+			if (game->map.map[y][x] == 'C')
 				game->map.collectible_count++;
 			else if (game->map.map[y][x] == 'E')
 			{
@@ -166,8 +166,8 @@ void	collectible_exit_check(t_game *game)
 
 void	find_player_pos(char **map, t_game *game)
 {
-	int y;
-	int x ;
+	int	y;
+	int	x;
 
 	y = 0;
 	while (map[y])

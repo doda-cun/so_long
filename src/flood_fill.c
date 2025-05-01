@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 17:48:35 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/28 21:23:13 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:11:01 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ char	**copy_map(char **original, int rows)
 		copy[i] = ft_strdup(original[i]);
 		if (!copy[i])
 		{
-			while(i-- > 0)
+			while (i-- > 0)
 				free(copy[i]);
 			free(copy);
 			return (NULL);
@@ -41,27 +41,42 @@ void	flood_fill(char **map, int x, int y, t_game *game)
 {
 	if (y < 0 || x < 0 || y >= game-> map.rows || x >= game->map.cols)
 		return ;
+	ft_printf("  Cell contains: '%c'\n", map[y][x]);
+
 	if (map[y][x] == '1' || map[y][x] == 'V')
-		return ;
+	{
+        ft_printf("Blocked or visited (%d,%d)\n", x, y);
+        return;
+    }
 	if (map[y][x] == 'C')
 	{
 		game->collected_in_flood++;
 		ft_printf("Found collectible at (%d,%d), total now: %d\n", x, y, game->collected_in_flood);
     }
-	if(map[y][x] == 'E')
+	if (map[y][x] == 'E')
 		game->exit_found = 1;
 	map[y][x] = 'V';
+	ft_printf("  Marked (%d,%d) as visited\n", x, y);
+
 	flood_fill(map, x + 1, y, game); //right
 	flood_fill(map, x - 1, y, game); //left
 	flood_fill(map, x, y + 1, game); //down;
 	flood_fill(map, x, y - 1, game); //up
 }
 
+void print_actual_map(t_game *game)
+{
+    ft_printf("Actual map content:\n");
+    for (int y = 0; y < game->map.rows; y++) {
+        ft_printf("%s\n", game->map.map[y]);
+    }
+}
+
 int	map_reachable(t_game *game)
 {
 	char	**map_copy;
 
-	//set_map_dimensions(game);
+	print_actual_map(game);
 	map_copy = copy_map(game-> map.map, game-> map.rows);
 	if (!map_copy)
 	{
@@ -78,11 +93,10 @@ int	map_reachable(t_game *game)
 	ft_printf("Debug: Found %d/%d collectibles\n",
 		game->collected_in_flood, game->map.collectible_count);
 	ft_printf("Debug: Exit found: %d\n", game->exit_found);
-	//print_map(map_copy);
 	free_map(map_copy);
 	if (game->collected_in_flood != game->map.collectible_count
 		|| !game->exit_found)
-		return(0);
+		return (0);
 	return (1);
 }
 
