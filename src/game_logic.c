@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/31 18:20:53 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/05/01 19:19:01 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/06 20:46:50 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,10 @@ void	move_player(t_game *game, int new_x, int new_y)
 	ft_printf("Collectibles: %d/%d\n",
 		game->map.collected, game->map.collectible_count);
 	if (new_x < 0 || new_x >= game->map.cols
-		|| new_y < 0 || new_y >= game->map.rows)
+		|| new_y < 0 || new_y >= game->map.rows || is_wall(game, new_x, new_y))
 		return ;
-	if (game->map.map[new_y][new_x] == '1')
-	{
-		ft_printf("You cannot move through walls!\n");
+	if (handle_exit(game, new_x, new_y))
 		return ;
-	}
-	if (game->map.map[new_y][new_x] == 'E')
-	{
-		if (game->map.collected == game->map.collectible_count)
-		{
-			ft_printf("You have all collectibles!\n");
-			exit(0);
-		}
-		else
-		{
-			ft_printf("You need %d more items to exit!\n",
-				game->map.collectible_count - game->map.collected);
-			return ;
-		}
-	}
 	if (game->map.map[new_y][new_x] == 'C')
 	{
 		game->map.collected++;
@@ -54,6 +37,34 @@ void	move_player(t_game *game, int new_x, int new_y)
 	render_map(game);
 }
 
+int	is_wall(t_game *game, int x, int y)
+{
+	if (game->map.map[y][x] == '1')
+	{
+		ft_printf("You cannot move through walls!\n");
+		return (1);
+	}
+	return (0);
+}
+
+int	handle_exit(t_game *game, int x, int y)
+{
+	if (game->map.map[y][x] == 'E')
+	{
+		if (game->map.collected == game->map.collectible_count)
+		{
+			ft_printf("You won!\n");
+			clean_exit(game);
+		}
+		else
+		{
+			ft_printf("You need %d more items to exit!\n",
+				game->map.collectible_count - game->map.collected);
+			return (1);
+		}
+	}
+	return (0);
+}
 
 int	ft_keypress(int key, t_game *game)
 {
@@ -70,23 +81,3 @@ int	ft_keypress(int key, t_game *game)
 		clean_exit(game);
 	return (0);
 }
-
-// void	ft_exit_control(t_game *game)
-// {
-// 	printf("entering exit check\n");
-// 	if (game->map.map[game->player.y][game->player.x] == 'E')
-// 	{
-// 		printf("here in loop");
-// 		if (game->map.collected == game->map.collectible_count)
-// 		{
-// 			ft_printf("You have all collectibles!\n");
-// 			exit(0);
-// 		}
-// 		else
-// 		{
-// 			ft_printf("You need %d more itmes to exit!\n",
-// 				game->map.collectible_count - game->map.collected);
-// 			return ;
-// 		}
-// 	}
-// }

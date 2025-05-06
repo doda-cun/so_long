@@ -6,7 +6,7 @@
 #    By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/25 17:22:57 by doda-cun          #+#    #+#              #
-#    Updated: 2025/05/01 20:15:38 by doda-cun         ###   ########.fr        #
+#    Updated: 2025/05/06 18:36:15 by doda-cun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,6 +44,7 @@ SRCS = $(SRCS_DIR)main.c \
 		$(SRCS_DIR)game_logic.c \
 		$(SRCS_DIR)textures.c \
 		$(SRCS_DIR)flood_fill.c \
+		$(SRCS_DIR)map_parser_utils.c \
 
 OBJS = $(SRCS:.c=.o)
 

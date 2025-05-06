@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:19:41 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/04/28 21:16:09 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/06 20:53:46 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	win_close(t_game *game)
 	mlx_destroy_window(game->mlx, game->win);
 	mlx_destroy_display(game->mlx);
 	free(game->mlx);
-	exit(0);
+	clean_exit(game);
 	return (0);
 }
 
@@ -68,4 +68,3 @@ void	error_exit(char *message)
 	ft_printf("%s", message);
 	exit(EXIT_FAILURE);
 }
-
