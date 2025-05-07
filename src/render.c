@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 10:28:43 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/05/06 20:12:13 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/07 17:04:44 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,6 @@ void	*get_tile_img(t_game *game, char tile)
 	else if (tile == 'C')
 		return (game->img_collectible);
 	if (tile != '0')
-        ft_printf("Warning: Unknown tile '%c'\n", tile);
+		ft_printf("Warning: Unknown tile '%c'\n", tile);
 	return (game->img_floor);
 }

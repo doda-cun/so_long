@@ -6,7 +6,7 @@
 /*   By: doda-cun <doda-cun@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 17:48:35 by doda-cun          #+#    #+#             */
-/*   Updated: 2025/05/06 20:56:30 by doda-cun         ###   ########.fr       */
+/*   Updated: 2025/05/07 17:05:01 by doda-cun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ int	map_reachable(t_game *game)
 	char	**map_copy;
 
 	if (!game->map.map || !game->map.map[0])
-		return(0);
+		return (0);
 	print_actual_map(game);
 	map_copy = copy_map(game-> map.map, game-> map.rows);
 	if (!map_copy)
