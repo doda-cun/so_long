@@ -15,6 +15,10 @@ items and reaches the exit. Movement is tracked and displayed on screen.
 - assets/ — sprites and textures
 - mlx_os/ mlx_linux/ — graphics library
 
+<img width="1194" height="1200" alt="so_long2" src="https://github.com/user-attachments/assets/1b3ce03e-1a08-4381-b63a-af4c08a092e6" />
+
+<img width="2324" height="1800" alt="so_long1" src="https://github.com/user-attachments/assets/4c45edfb-9a38-45a2-89eb-1ff68a5842cc" />
+
 ## What I learned
 How to work with a graphics library in C, texture and sprite handling, 
 map parsing and validation, and 2D game logic.
