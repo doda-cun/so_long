@@ -17,7 +17,7 @@ int	main(int argc, char **argv)
 	t_game	game;
 
 	if (argc != 2)
-		error_exit("Error: too many arguments.\n");
+		error_exit("Error: wrong number of arguments.\n");
 	ft_memset(&game, 0, sizeof(t_game));
 	game.mlx = mlx_init();
 	if (!game.mlx)
